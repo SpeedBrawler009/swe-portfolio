@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #05070b;
+  --color-foreground: #f8fafc;
+  --color-surface: #101522;
+  --color-surface-elevated: #151c2e;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-violet: #818cf8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background-color: #05070b;
+  color: #f8fafc;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: transparent;
+  color: #f8fafc;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.7);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Hide native scrollbars across all browsers & devices while preserving full scrolling */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Crisp architectural white background grid */
+.bg-grid-pattern {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.068) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.068) 1px, transparent 1px);
+}
+
+/* Crisp light-white diagonal diamond lattice */
+.bg-white-lattice {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+}
+
+/* Fine white micro-dot constellation matrix */
+.bg-dot-matrix {
+  background-size: 24px 24px;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.28) 1.1px,
+    transparent 1.1px
+  );
+}
+
+/* Subtle diagonal white hatch */
+.bg-diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Interactive radial spotlight card effect powered by CSS variables */
+.spotlight-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.5),
+    rgba(34, 211, 238, 0.38) 30%,
+    rgba(129, 140, 248, 0.18) 55%,
+    transparent 76%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-glow {
+  background: radial-gradient(
+    380px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.075),
+    rgba(34, 211, 238, 0.05) 40%,
+    transparent 68%
+  );
+}
+
+/* Custom 8-Bit RGB Wave Cursor (desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html.pixel-cursor-active,
+  html.pixel-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@keyframes pixel-rgb-wave-anim {
+  0% {
+    filter: hue-rotate(0deg) saturate(1.25);
+  }
+  100% {
+    filter: hue-rotate(360deg) saturate(1.25);
+  }
+}
+
+.pixel-rgb-wave {
+  animation: pixel-rgb-wave-anim 3.2s linear infinite;
+}
+
+@keyframes pixel-spark-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(0);
+    opacity: 0;
+  }
+}
+
+.pixel-click-spark {
+  animation: pixel-spark-burst 0.36s steps(6, end) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-rgb-wave {
+    animation: none;
+  }
 }
