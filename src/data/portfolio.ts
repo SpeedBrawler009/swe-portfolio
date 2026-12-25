@@ -270,7 +270,7 @@ export const portfolioData: PortfolioData = {
         "REST APIs",
       ],
       githubUrl: "https://github.com/SpeedyG3/Project_Stayhaven",
-      liveUrl: "https://project-stayhaven.onrender.com/",
+      liveUrl: "https://project-stayhaven.onrender.com/listings",
       accentColor: "violet",
     },
     {
