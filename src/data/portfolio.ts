@@ -202,7 +202,7 @@ export const portfolioData: PortfolioData = {
         "Semantic Search",
       ],
       githubUrl: "https://github.com/SpeedBrawler009/Blog",
-      // liveUrl: "https://your-vercel-url.vercel.app/",
+      liveUrl: "https://blog-cyan-mu-85.vercel.app/",
       accentColor: "amber",
     },
     {
